@@ -48,6 +48,7 @@ WHERE year = %(year)d
     AND month = %(month)d
     AND day = %(day)d
     AND referer != ''
+    AND NOT regexp_like(referer, '(?i)^app:/')
     AND requestedwith = ''
     ) AS stripped_referers
 GROUP BY host
